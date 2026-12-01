@@ -1,0 +1,172 @@
+{
+  "pdb": "1EMA",
+  "criterion": {
+    "cutoffA": 5,
+    "atomType": "heavy"
+  },
+  "sets": [
+    {
+      "id": "CRO-contacts",
+      "proteinChain": "A",
+      "targetLabel": "CRO (chromophore)",
+      "residues": [
+        {
+          "chain": "A",
+          "resi": 64,
+          "resn": "PHE",
+          "minDist": 1.33
+        },
+        {
+          "chain": "A",
+          "resi": 68,
+          "resn": "VAL",
+          "minDist": 1.33
+        },
+        {
+          "chain": "A",
+          "resi": 203,
+          "resn": "THR",
+          "minDist": 2.67
+        },
+        {
+          "chain": "A",
+          "resi": 96,
+          "resn": "ARG",
+          "minDist": 2.73
+        },
+        {
+          "chain": "A",
+          "resi": 61,
+          "resn": "VAL",
+          "minDist": 2.78
+        },
+        {
+          "chain": "A",
+          "resi": 62,
+          "resn": "THR",
+          "minDist": 2.8
+        },
+        {
+          "chain": "A",
+          "resi": 222,
+          "resn": "GLU",
+          "minDist": 2.81
+        },
+        {
+          "chain": "A",
+          "resi": 148,
+          "resn": "HIS",
+          "minDist": 2.85
+        },
+        {
+          "chain": "A",
+          "resi": 94,
+          "resn": "GLN",
+          "minDist": 3.03
+        },
+        {
+          "chain": "A",
+          "resi": 63,
+          "resn": "THR",
+          "minDist": 3.33
+        },
+        {
+          "chain": "A",
+          "resi": 69,
+          "resn": "GLN",
+          "minDist": 3.33
+        },
+        {
+          "chain": "A",
+          "resi": 145,
+          "resn": "TYR",
+          "minDist": 3.6
+        },
+        {
+          "chain": "A",
+          "resi": 220,
+          "resn": "LEU",
+          "minDist": 3.72
+        },
+        {
+          "chain": "A",
+          "resi": 165,
+          "resn": "PHE",
+          "minDist": 3.74
+        },
+        {
+          "chain": "A",
+          "resi": 150,
+          "resn": "VAL",
+          "minDist": 3.79
+        },
+        {
+          "chain": "A",
+          "resi": 121,
+          "resn": "ASN",
+          "minDist": 3.83
+        },
+        {
+          "chain": "A",
+          "resi": 167,
+          "resn": "ILE",
+          "minDist": 3.93
+        },
+        {
+          "chain": "A",
+          "resi": 112,
+          "resn": "VAL",
+          "minDist": 3.97
+        },
+        {
+          "chain": "A",
+          "resi": 42,
+          "resn": "LEU",
+          "minDist": 4.13
+        },
+        {
+          "chain": "A",
+          "resi": 146,
+          "resn": "ASN",
+          "minDist": 4.19
+        },
+        {
+          "chain": "A",
+          "resi": 205,
+          "resn": "SER",
+          "minDist": 4.26
+        },
+        {
+          "chain": "A",
+          "resi": 46,
+          "resn": "PHE",
+          "minDist": 4.39
+        },
+        {
+          "chain": "A",
+          "resi": 92,
+          "resn": "TYR",
+          "minDist": 4.43
+        },
+        {
+          "chain": "A",
+          "resi": 183,
+          "resn": "GLN",
+          "minDist": 4.72
+        },
+        {
+          "chain": "A",
+          "resi": 44,
+          "resn": "LEU",
+          "minDist": 4.73
+        },
+        {
+          "chain": "A",
+          "resi": 60,
+          "resn": "LEU",
+          "minDist": 4.87
+        }
+      ]
+    }
+  ]
+}

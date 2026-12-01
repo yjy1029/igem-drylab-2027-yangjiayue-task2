@@ -1,0 +1,269 @@
+{
+  "pdb": "1BRS",
+  "criterion": {
+    "cutoffA": 5,
+    "atomType": "heavy"
+  },
+  "sets": [
+    {
+      "id": "A-D",
+      "proteinChain": "A",
+      "targetLabel": "Chain D",
+      "residues": [
+        {
+          "chain": "A",
+          "resi": 83,
+          "resn": "ARG",
+          "minDist": 2.5
+        },
+        {
+          "chain": "A",
+          "resi": 102,
+          "resn": "HIS",
+          "minDist": 2.81
+        },
+        {
+          "chain": "A",
+          "resi": 60,
+          "resn": "GLU",
+          "minDist": 2.84
+        },
+        {
+          "chain": "A",
+          "resi": 59,
+          "resn": "ARG",
+          "minDist": 2.88
+        },
+        {
+          "chain": "A",
+          "resi": 87,
+          "resn": "ARG",
+          "minDist": 2.93
+        },
+        {
+          "chain": "A",
+          "resi": 27,
+          "resn": "LYS",
+          "minDist": 2.95
+        },
+        {
+          "chain": "A",
+          "resi": 84,
+          "resn": "ASN",
+          "minDist": 3.13
+        },
+        {
+          "chain": "A",
+          "resi": 104,
+          "resn": "GLN",
+          "minDist": 3.26
+        },
+        {
+          "chain": "A",
+          "resi": 103,
+          "resn": "TYR",
+          "minDist": 3.36
+        },
+        {
+          "chain": "A",
+          "resi": 37,
+          "resn": "ALA",
+          "minDist": 3.42
+        },
+        {
+          "chain": "A",
+          "resi": 38,
+          "resn": "SER",
+          "minDist": 3.5
+        },
+        {
+          "chain": "A",
+          "resi": 56,
+          "resn": "PHE",
+          "minDist": 3.51
+        },
+        {
+          "chain": "A",
+          "resi": 85,
+          "resn": "SER",
+          "minDist": 3.55
+        },
+        {
+          "chain": "A",
+          "resi": 82,
+          "resn": "PHE",
+          "minDist": 3.61
+        },
+        {
+          "chain": "A",
+          "resi": 58,
+          "resn": "ASN",
+          "minDist": 3.7
+        },
+        {
+          "chain": "A",
+          "resi": 35,
+          "resn": "TRP",
+          "minDist": 3.91
+        },
+        {
+          "chain": "A",
+          "resi": 101,
+          "resn": "ASP",
+          "minDist": 4.43
+        },
+        {
+          "chain": "A",
+          "resi": 62,
+          "resn": "LYS",
+          "minDist": 4.49
+        },
+        {
+          "chain": "A",
+          "resi": 73,
+          "resn": "GLU",
+          "minDist": 4.49
+        },
+        {
+          "chain": "A",
+          "resi": 57,
+          "resn": "SER",
+          "minDist": 4.51
+        },
+        {
+          "chain": "A",
+          "resi": 55,
+          "resn": "ILE",
+          "minDist": 4.9
+        },
+        {
+          "chain": "A",
+          "resi": 106,
+          "resn": "PHE",
+          "minDist": 4.98
+        }
+      ]
+    },
+    {
+      "id": "D-A",
+      "proteinChain": "D",
+      "targetLabel": "Chain A",
+      "residues": [
+        {
+          "chain": "D",
+          "resi": 39,
+          "resn": "ASP",
+          "minDist": 2.5
+        },
+        {
+          "chain": "D",
+          "resi": 29,
+          "resn": "TYR",
+          "minDist": 2.65
+        },
+        {
+          "chain": "D",
+          "resi": 34,
+          "resn": "LEU",
+          "minDist": 2.84
+        },
+        {
+          "chain": "D",
+          "resi": 35,
+          "resn": "ASP",
+          "minDist": 2.88
+        },
+        {
+          "chain": "D",
+          "resi": 42,
+          "resn": "THR",
+          "minDist": 2.95
+        },
+        {
+          "chain": "D",
+          "resi": 76,
+          "resn": "GLU",
+          "minDist": 2.97
+        },
+        {
+          "chain": "D",
+          "resi": 31,
+          "resn": "GLY",
+          "minDist": 3.03
+        },
+        {
+          "chain": "D",
+          "resi": 43,
+          "resn": "GLY",
+          "minDist": 3.07
+        },
+        {
+          "chain": "D",
+          "resi": 33,
+          "resn": "ASN",
+          "minDist": 3.22
+        },
+        {
+          "chain": "D",
+          "resi": 38,
+          "resn": "TRP",
+          "minDist": 3.26
+        },
+        {
+          "chain": "D",
+          "resi": 44,
+          "resn": "TRP",
+          "minDist": 3.35
+        },
+        {
+          "chain": "D",
+          "resi": 36,
+          "resn": "ALA",
+          "minDist": 3.36
+        },
+        {
+          "chain": "D",
+          "resi": 46,
+          "resn": "GLU",
+          "minDist": 3.72
+        },
+        {
+          "chain": "D",
+          "resi": 30,
+          "resn": "TYR",
+          "minDist": 3.75
+        },
+        {
+          "chain": "D",
+          "resi": 73,
+          "resn": "VAL",
+          "minDist": 4.27
+        },
+        {
+          "chain": "D",
+          "resi": 45,
+          "resn": "VAL",
+          "minDist": 4.31
+        },
+        {
+          "chain": "D",
+          "resi": 27,
+          "resn": "PRO",
+          "minDist": 4.71
+        },
+        {
+          "chain": "D",
+          "resi": 47,
+          "resn": "TYR",
+          "minDist": 4.87
+        },
+        {
+          "chain": "D",
+          "resi": 40,
+          "resn": "ALA",
+          "minDist": 4.94
+        }
+      ]
+    }
+  ]
+}

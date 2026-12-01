@@ -1,0 +1,136 @@
+{
+  "pdb": "1M17",
+  "criterion": {
+    "cutoffA": 5,
+    "atomType": "heavy"
+  },
+  "sets": [
+    {
+      "id": "AQ4-contacts",
+      "proteinChain": "A",
+      "targetLabel": "AQ4 (erlotinib)",
+      "residues": [
+        {
+          "chain": "A",
+          "resi": 769,
+          "resn": "MET",
+          "minDist": 2.7
+        },
+        {
+          "chain": "A",
+          "resi": 770,
+          "resn": "PRO",
+          "minDist": 3.11
+        },
+        {
+          "chain": "A",
+          "resi": 831,
+          "resn": "ASP",
+          "minDist": 3.11
+        },
+        {
+          "chain": "A",
+          "resi": 767,
+          "resn": "GLN",
+          "minDist": 3.15
+        },
+        {
+          "chain": "A",
+          "resi": 772,
+          "resn": "GLY",
+          "minDist": 3.24
+        },
+        {
+          "chain": "A",
+          "resi": 694,
+          "resn": "LEU",
+          "minDist": 3.27
+        },
+        {
+          "chain": "A",
+          "resi": 719,
+          "resn": "ALA",
+          "minDist": 3.31
+        },
+        {
+          "chain": "A",
+          "resi": 766,
+          "resn": "THR",
+          "minDist": 3.41
+        },
+        {
+          "chain": "A",
+          "resi": 764,
+          "resn": "LEU",
+          "minDist": 3.43
+        },
+        {
+          "chain": "A",
+          "resi": 771,
+          "resn": "PHE",
+          "minDist": 3.45
+        },
+        {
+          "chain": "A",
+          "resi": 820,
+          "resn": "LEU",
+          "minDist": 3.45
+        },
+        {
+          "chain": "A",
+          "resi": 768,
+          "resn": "LEU",
+          "minDist": 3.5
+        },
+        {
+          "chain": "A",
+          "resi": 830,
+          "resn": "THR",
+          "minDist": 3.65
+        },
+        {
+          "chain": "A",
+          "resi": 721,
+          "resn": "LYS",
+          "minDist": 3.7
+        },
+        {
+          "chain": "A",
+          "resi": 738,
+          "resn": "GLU",
+          "minDist": 3.81
+        },
+        {
+          "chain": "A",
+          "resi": 702,
+          "resn": "VAL",
+          "minDist": 4.19
+        },
+        {
+          "chain": "A",
+          "resi": 765,
+          "resn": "ILE",
+          "minDist": 4.45
+        },
+        {
+          "chain": "A",
+          "resi": 695,
+          "resn": "GLY",
+          "minDist": 4.5
+        },
+        {
+          "chain": "A",
+          "resi": 742,
+          "resn": "MET",
+          "minDist": 4.63
+        },
+        {
+          "chain": "A",
+          "resi": 773,
+          "resn": "CYS",
+          "minDist": 4.73
+        }
+      ]
+    }
+  ]
+}

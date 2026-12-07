@@ -1,22 +1,23 @@
-{
-  "name": "igem-drylab-2027-yangjiayue-task2",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "iGEM 2027 JLU-CP Dry Lab / Task 2 - offline single-file protein structure viewer",
-  "scripts": {
-    "fetch": "node prep/scripts/fetch-pdb.mjs",
-    "check": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-env.ps1",
-    "dev": "npx --yes serve -l 5173 ."
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "dependencies": {
-    "3dmol": "^3.0.0",
-    "pako": "^3.0.3"
-  },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
-  }
+﻿{
+    "name":  "igem-drylab-2027-yangjiayue-task2",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "iGEM 2027 JLU-CP Dry Lab / Task 2 - offline single-file protein structure viewer",
+    "scripts":  {
+                    "fetch":  "node prep/scripts/fetch-pdb.mjs",
+                    "check":  "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-env.ps1",
+                    "dev":  "npx --yes serve -l 5173 .",
+                    "build":  "node build/build.mjs"
+                },
+    "engines":  {
+                    "node":  "\u003e=18"
+                },
+    "dependencies":  {
+                         "3dmol":  "^3.0.0",
+                         "pako":  "^3.0.3"
+                     },
+    "devDependencies":  {
+                            "esbuild":  "^0.28.2"
+                        }
 }

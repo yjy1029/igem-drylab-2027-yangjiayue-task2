@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Protein Structure Viewer</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+    <!-- 这里是页面结构。你可以随意增删元素，改完重新 npm run build 即可。 -->
+    <div id="viewer"></div>
+    <div id="panel">
+        <button class="tab" data-id="1EMA">1EMA · GFP</button>
+        <button class="tab" data-id="1M17">1M17 · EGFR</button>
+        <button class="tab" data-id="1BRS">1BRS · Barnase</button>
+    </div>
+    <!-- 库（构建时自动内联，不要动这一行） -->
+    <script>/*__LIBS__*/</script>
+
+    <!-- 数据（构建时自动注入，页面里用 window.__DATA__ 访问） -->
+    <script>window.__DATA__ = /*__DATA__*/{};</script>
+
+    <!-- 你的程序（写在 src/app.js 里） -->
+    <script>/*__APP__*/</script>
+
+</body>
+</html>

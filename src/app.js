@@ -11,6 +11,7 @@ const state = {
     repr: 'cartoon',
     contacts: false,   // 是否高亮接触残基
     labels: true,      // 是否显示标签
+    measure: false,    // 是否处于"任意两原子测距"模式
 };
 
 const viewer = $3Dmol.createViewer('viewer', {
@@ -39,6 +40,79 @@ function targetStyle(id, repr) {
   return { cartoon: { color: '#a97cf0' } };
 }
 
+// ---------- 任意两原子测距 ----------
+let picks = [];              // 已选中的原子（最多 2 个）
+
+function clearMeasure() {
+    viewer.removeAllShapes();     // 清掉所有球、圆柱、距离标签
+    picks = [];
+    document.getElementById('info').classList.add('hidden');
+    viewer.render();
+}
+
+function measureClick(atom) {
+    if (!atom) return;
+
+    picks.push(atom);
+
+    // 选中的原子用小蓝球标记
+    viewer.addSphere({
+        center: { x: atom.x, y: atom.y, z: atom.z },
+        radius: 0.32,
+        color: '#7fd3e8',
+        opacity: 0.95,
+    });
+
+    if (picks.length < 2) {
+        showInfo('<b>已选 1 个原子</b><span>' + atom.resn + ' ' + atom.resi + '</span><em>再点一个原子</em>');
+        viewer.render();
+        return;
+    }
+
+    const a = picks[0];
+    const b = picks[1];
+    const dx = a.x - b.x;
+    const dy = a.y - b.y;
+    const dz = a.z - b.z;
+    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+    // 两点之间画一根细圆柱
+    viewer.addCylinder({
+        start: { x: a.x, y: a.y, z: a.z },
+        end: { x: b.x, y: b.y, z: b.z },
+        radius: 0.055,
+        color: '#7fd3e8',
+    });
+
+    // 中点标距离
+    viewer.addLabel(dist.toFixed(2) + ' Å', {
+        position: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 },
+        fontSize: 12,
+        fontColor: '#d9f4ff',
+        backgroundColor: '#0d1620',
+        backgroundOpacity: 0.9,
+        borderThickness: 0,
+        inFront: true,
+        showBackground: true,
+    });
+
+    showInfo(
+        '<b>' + dist.toFixed(2) + ' Å</b>' +
+        '<span>' + a.resn + a.resi + ' (' + a.chain + ') ↔ ' + b.resn + b.resi + ' (' + b.chain + ')</span>' +
+        '<em>继续点选可测下一段</em>'
+    );
+
+    picks = [];        // 允许连续测多段
+    viewer.render();
+}
+
+// ---------- 信息卡 ----------
+function showInfo(html) {
+    const box = document.getElementById('info');
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+}
+
 // ---------- 点击残基：显示名称/编号/到目标的最小距离 ----------
 let contactIndex = {};
 
@@ -60,6 +134,12 @@ function isTargetAtom(atom) {
 }
 
 function onAtomClick(atom) {
+    // 测距模式下，点击不再是"看残基信息"，而是"选点"
+    if (state.measure) {
+        measureClick(atom);
+        return;
+    }
+
     const box = document.getElementById('info');
 
     if (!atom) {
@@ -120,6 +200,9 @@ function addContactLabels(list) {
 function render() {
     viewer.removeAllModels();
     viewer.removeAllLabels();   // 标签不属于"模型"，要单独清
+    viewer.removeAllShapes();   // 测距的球/线也要清
+    picks = [];
+    document.getElementById('info').classList.add('hidden');
 
     viewer.addModel(window.__DATA__.pdb[state.struct], 'pdb');
 
@@ -178,11 +261,17 @@ document.querySelectorAll('.repr').forEach((b) => {
 
 document.querySelectorAll('.toggle').forEach((b) => {
     b.addEventListener('click', () => {
-        const key = b.dataset.toggle;   // 'contacts' 或 'labels'
+        const key = b.dataset.toggle;   // 'contacts' / 'labels' / 'measure'
         state[key] = !state[key];
+        if (key === 'measure' && !state.measure) {
+            clearMeasure();             // 退出测距模式时把线清掉
+        }
         render();
     });
 });
+
+// 清除测距
+document.getElementById('btn-clear-measure').addEventListener('click', clearMeasure);
 
 // ---------- 导出当前视口为 PNG ----------
 document.getElementById('btn-export').addEventListener('click', () => {

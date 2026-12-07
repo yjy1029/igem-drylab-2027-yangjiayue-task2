@@ -12,7 +12,17 @@ const state = {
     contacts: false,   // 是否高亮接触残基
     labels: true,      // 是否显示标签
     measure: false,    // 是否处于"任意两原子测距"模式
+    palette: 'default', // 配色方案：default / cvd（色盲友好）
 };
+
+// ---------- 配色方案 ----------
+// cvd 采用 Okabe-Ito 色板（对红绿色盲友好）：天蓝 / 橙 / 蓝绿 / 洋红紫
+const PALETTES = {
+    default: { protein: '#4a7d8c', highlight: '#ffa53d', target: '#ff2d95', chain: '#a97cf0' },
+    cvd: { protein: '#56b4e9', highlight: '#e69f00', target: '#009e73', chain: '#cc79a7' },
+};
+
+const pal = () => PALETTES[state.palette];
 
 const viewer = $3Dmol.createViewer('viewer', {
     backgroundColor: '#0b1118',
@@ -24,7 +34,7 @@ function styleOf(repr) {
     if (repr === 'stick') return { stick: { radius: 0.15, colorscheme: 'chainHetatm' } };
     if (repr === 'sphere') return { sphere: { scale: 0.45, colorscheme: 'chainHetatm' } };
     if (repr === 'line') return { line: { linewidth: 1.2, colorscheme: 'chainHetatm' } };
-    return { cartoon: { color: '#4a7d8c', opacity: 0.95 } };
+    return { cartoon: { color: pal().protein, opacity: 0.95 } };
 }
 
 // ---------- 目标（配体/发色团/对侧链）的样式 ----------
@@ -32,12 +42,15 @@ function styleOf(repr) {
 // 1BRS 的目标是整条 D 链（772 个原子）→ 用飘带染紫，否则整条链糊成一片棍子
 function targetStyle(id, repr) {
   if (id !== '1BRS') {
+    // 标准配色沿用 3Dmol 的 magentaCarbon（氮/氧等杂原子保留各自颜色）
+    // 色盲友好配色改用单一色（蓝绿），避免红绿混淆
+    if (state.palette === 'cvd') return { stick: { radius: 0.25, color: pal().target } };
     return { stick: { radius: 0.25, colorscheme: 'magentaCarbon' } };
   }
-  if (repr === 'stick') return { stick: { color: '#a97cf0', radius: 0.2 } };
-  if (repr === 'sphere') return { sphere: { color: '#a97cf0', scale: 1.0 } };
-  if (repr === 'line') return { line: { color: '#a97cf0', linewidth: 2 } };
-  return { cartoon: { color: '#a97cf0' } };
+  if (repr === 'stick') return { stick: { color: pal().chain, radius: 0.2 } };
+  if (repr === 'sphere') return { sphere: { color: pal().chain, scale: 1.0 } };
+  if (repr === 'line') return { line: { color: pal().chain, linewidth: 2 } };
+  return { cartoon: { color: pal().chain } };
 }
 
 // ---------- 任意两原子测距 ----------
@@ -217,7 +230,7 @@ function render() {
         const list = contactList(state.struct);
         const resis = list.map((r) => r.resi);
 
-        viewer.addStyle({ resi: resis }, { stick: { color: '#ffa53d', radius: 0.18 } });
+        viewer.addStyle({ resi: resis }, { stick: { color: pal().highlight, radius: 0.18 } });
 
         if (state.labels) addContactLabels(list);
     }
@@ -236,11 +249,14 @@ function syncButtons() {
     document.querySelectorAll('.tab').forEach((b) => {
         b.classList.toggle('active', b.dataset.struct === state.struct);
     });
-    document.querySelectorAll('.repr').forEach((b) => {
+    document.querySelectorAll('.repr[data-repr]').forEach((b) => {
         b.classList.toggle('active', b.dataset.repr === state.repr);
     });
     document.querySelectorAll('.toggle').forEach((b) => {
         b.classList.toggle('active', state[b.dataset.toggle]);
+    });
+    document.querySelectorAll('[data-palette]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.palette === state.palette);
     });
 }
 
@@ -252,7 +268,7 @@ document.querySelectorAll('.tab').forEach((b) => {
     });
 });
 
-document.querySelectorAll('.repr').forEach((b) => {
+document.querySelectorAll('.repr[data-repr]').forEach((b) => {
     b.addEventListener('click', () => {
         state.repr = b.dataset.repr;
         render();
@@ -266,6 +282,14 @@ document.querySelectorAll('.toggle').forEach((b) => {
         if (key === 'measure' && !state.measure) {
             clearMeasure();             // 退出测距模式时把线清掉
         }
+        render();
+    });
+});
+
+// 配色切换
+document.querySelectorAll('[data-palette]').forEach((b) => {
+    b.addEventListener('click', () => {
+        state.palette = b.dataset.palette;
         render();
     });
 });

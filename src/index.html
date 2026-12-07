@@ -13,9 +13,20 @@
     <!-- 这里是页面结构。你可以随意增删元素，改完重新 npm run build 即可。 -->
     <div id="viewer"></div>
     <div id="panel">
-        <button class="tab" data-id="1EMA">1EMA · GFP</button>
-        <button class="tab" data-id="1M17">1M17 · EGFR</button>
-        <button class="tab" data-id="1BRS">1BRS · Barnase</button>
+        <div class="group">
+            <span class="label">结构</span>
+            <button class="tab" data-struct="1EMA">1EMA · GFP</button>
+            <button class="tab" data-struct="1M17">1M17 · EGFR</button>
+            <button class="tab" data-struct="1BRS">1BRS · Barnase</button>
+        </div>
+
+        <div class="group">
+            <span class="label">蛋白表示</span>
+            <button class="repr" data-repr="cartoon">卡通</button>
+            <button class="repr" data-repr="stick">棍状</button>
+            <button class="repr" data-repr="sphere">球状</button>
+            <button class="repr" data-repr="line">线框</button>
+        </div>
     </div>
     <!-- 库（构建时自动内联，不要动这一行） -->
     <script>/*__LIBS__*/</script>

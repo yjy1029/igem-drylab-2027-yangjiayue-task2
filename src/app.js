@@ -281,5 +281,13 @@ document.getElementById('btn-export').addEventListener('click', () => {
     a.click();
 });
 
+// ---------- 窗口尺寸变化时重算画布（窄屏/手机必需）----------
+// 3Dmol 的画布尺寸是在 createViewer 时确定的，不调用 resize() 的话
+// 旋转屏幕或调整窗口后，画面会被拉伸或留白。
+window.addEventListener('resize', () => {
+    viewer.resize();
+    viewer.render();
+});
+
 // ---------- 启动 ----------
 render();

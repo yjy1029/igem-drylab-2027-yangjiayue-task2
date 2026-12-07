@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Protein Structure Viewer</title>
 <style>
-﻿/* ===== 全局 ===== */
+/* 统一盒模型：padding 不再撑大宽度（窄屏排版必需） */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== 全局 ===== */
 html,
 body {
     margin: 0;
@@ -129,6 +136,51 @@ body {
   color: #7fd3e8;
 }
 
+/* ===== 窄屏 / 手机适配 ===== */
+@media (max-width: 760px) {
+  #panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .group {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 5px;
+    backdrop-filter: blur(8px);
+  }
+
+  .label {
+    display: none;
+  }
+
+  .tab,
+  .repr,
+  .toggle {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 10.5px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  #info {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: auto;
+    min-width: 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -462,6 +514,14 @@ document.getElementById('btn-export').addEventListener('click', () => {
     a.href = viewer.pngURI();
     a.download = 'protein-' + state.struct + '.png';
     a.click();
+});
+
+// ---------- 窗口尺寸变化时重算画布（窄屏/手机必需）----------
+// 3Dmol 的画布尺寸是在 createViewer 时确定的，不调用 resize() 的话
+// 旋转屏幕或调整窗口后，画面会被拉伸或留白。
+window.addEventListener('resize', () => {
+    viewer.resize();
+    viewer.render();
 });
 
 // ---------- 启动 ----------

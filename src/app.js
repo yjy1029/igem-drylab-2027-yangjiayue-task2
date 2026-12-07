@@ -26,6 +26,19 @@ function styleOf(repr) {
     return { cartoon: { color: '#4a7d8c', opacity: 0.95 } };
 }
 
+// ---------- 目标（配体/发色团/对侧链）的样式 ----------
+// 1EMA/1M17 的目标是小分子 → 洋红球棍（少量原子，细）
+// 1BRS 的目标是整条 D 链（772 个原子）→ 用飘带染紫，否则整条链糊成一片棍子
+function targetStyle(id, repr) {
+  if (id !== '1BRS') {
+    return { stick: { radius: 0.25, colorscheme: 'magentaCarbon' } };
+  }
+  if (repr === 'stick') return { stick: { color: '#a97cf0', radius: 0.2 } };
+  if (repr === 'sphere') return { sphere: { color: '#a97cf0', scale: 1.0 } };
+  if (repr === 'line') return { line: { color: '#a97cf0', linewidth: 2 } };
+  return { cartoon: { color: '#a97cf0' } };
+}
+
 // ---------- 把 JSON 里所有 set 的残基汇总成一个数组 ----------
 // 1EMA/1M17 只有 1 个 set；1BRS 有 2 个（A侧 + D侧），这里合并
 function contactList(id) {
@@ -67,8 +80,8 @@ function render() {
     // ① 整体表示
     viewer.setStyle({}, styleOf(state.repr));
 
-    // ② 目标（配体/发色团/对侧链）叠加洋红球棍
-    viewer.addStyle(TARGET[state.struct], { stick: { radius: 0.25, colorscheme: 'magentaCarbon' } });
+    // ② 目标（配体/发色团/对侧链）
+    viewer.addStyle(TARGET[state.struct], targetStyle(state.struct, state.repr));
 
     // ③ 接触残基高亮 + 标签
     if (state.contacts) {

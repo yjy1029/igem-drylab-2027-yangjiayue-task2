@@ -73,3 +73,51 @@ body {
         border-color: #3b7f96;
         color: #7fd3e8;
     }
+
+/* ===== 点击残基后的信息卡 ===== */
+#info {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  min-width: 176px;
+  padding: 10px 14px;
+  background: rgba(17, 27, 38, 0.92);
+  border: 1px solid #2a3a4e;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  font-size: 12.5px;
+  color: #9fb3c8;
+  transition: opacity 0.15s ease;
+}
+
+#info.hidden {
+  display: none;
+}
+
+#info b {
+  display: block;
+  font-size: 14px;
+  color: #e6edf3;
+  letter-spacing: 0.3px;
+}
+
+#info span {
+  display: block;
+  font-size: 11px;
+  color: #6f8399;
+}
+
+#info em {
+  display: block;
+  margin-top: 5px;
+  font-style: normal;
+  color: #ffb547;
+}
+
+#info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #7fd3e8;
+}

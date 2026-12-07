@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -81,6 +81,54 @@ body {
         color: #7fd3e8;
     }
 
+/* ===== 点击残基后的信息卡 ===== */
+#info {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  min-width: 176px;
+  padding: 10px 14px;
+  background: rgba(17, 27, 38, 0.92);
+  border: 1px solid #2a3a4e;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  font-size: 12.5px;
+  color: #9fb3c8;
+  transition: opacity 0.15s ease;
+}
+
+#info.hidden {
+  display: none;
+}
+
+#info b {
+  display: block;
+  font-size: 14px;
+  color: #e6edf3;
+  letter-spacing: 0.3px;
+}
+
+#info span {
+  display: block;
+  font-size: 11px;
+  color: #6f8399;
+}
+
+#info em {
+  display: block;
+  margin-top: 5px;
+  font-style: normal;
+  color: #ffb547;
+}
+
+#info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #7fd3e8;
+}
+
 </style>
 </head>
 <body>
@@ -106,7 +154,14 @@ body {
             <button class="repr" data-repr="sphere">球状</button>
             <button class="repr" data-repr="line">线框</button>
         </div>
+        <div class="group">
+            <span class="label">导出</span>
+            <button class="repr" id="btn-export">保存 PNG</button>
+        </div>
     </div>
+
+    <!-- 点击残基后显示的信息卡 -->
+    <div id="info" class="hidden"></div>
     <!-- 库（构建时自动内联，不要动这一行） -->
     <script>/*!
  * 3dmol v3.0.0
@@ -160,6 +215,52 @@ function targetStyle(id, repr) {
   if (repr === 'sphere') return { sphere: { color: '#a97cf0', scale: 1.0 } };
   if (repr === 'line') return { line: { color: '#a97cf0', linewidth: 2 } };
   return { cartoon: { color: '#a97cf0' } };
+}
+
+// ---------- 点击残基：显示名称/编号/到目标的最小距离 ----------
+let contactIndex = {};
+
+function buildContactIndex(id) {
+    const map = {};
+    for (const set of window.__DATA__.contacts[id].sets) {
+        for (const r of set.residues) {
+            map[r.chain + '|' + r.resi] = r;
+        }
+    }
+    return map;
+}
+
+function isTargetAtom(atom) {
+    const t = TARGET[state.struct];
+    if (t.resn && atom.resn === t.resn) return true;
+    if (t.chain && atom.chain === t.chain) return true;
+    return false;
+}
+
+function onAtomClick(atom) {
+    const box = document.getElementById('info');
+
+    if (!atom) {
+        box.classList.add('hidden');
+        return;
+    }
+
+    const c = contactIndex[atom.chain + '|' + atom.resi];
+
+    let html = '<b>' + atom.resn + ' ' + atom.resi + '</b>';
+    html += '<span>' + atom.chain + ' 链</span>';
+
+    if (c) {
+        html += '<em>距目标 ' + c.minDist.toFixed(2) + ' Å</em>';
+        html += '<small>接触残基</small>';
+    } else if (isTargetAtom(atom)) {
+        html += '<em>高亮目标</em>';
+    } else {
+        html += '<small>非接触残基</small>';
+    }
+
+    box.innerHTML = html;
+    box.classList.remove('hidden');
 }
 
 // ---------- 把 JSON 里所有 set 的残基汇总成一个数组 ----------
@@ -219,6 +320,10 @@ function render() {
     viewer.zoomTo();
     viewer.render();
     syncButtons();
+
+    // 点击原子 → 显示信息卡（每次 render 后重新绑定，因为模型被重建了）
+    contactIndex = buildContactIndex(state.struct);
+    viewer.setClickable({}, true, onAtomClick);
 }
 
 // ---------- 同步按钮高亮 ----------
@@ -255,6 +360,14 @@ document.querySelectorAll('.toggle').forEach((b) => {
         state[key] = !state[key];
         render();
     });
+});
+
+// ---------- 导出当前视口为 PNG ----------
+document.getElementById('btn-export').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = viewer.pngURI();
+    a.download = 'protein-' + state.struct + '.png';
+    a.click();
 });
 
 // ---------- 启动 ----------

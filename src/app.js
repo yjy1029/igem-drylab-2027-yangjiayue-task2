@@ -39,6 +39,52 @@ function targetStyle(id, repr) {
   return { cartoon: { color: '#a97cf0' } };
 }
 
+// ---------- 点击残基：显示名称/编号/到目标的最小距离 ----------
+let contactIndex = {};
+
+function buildContactIndex(id) {
+    const map = {};
+    for (const set of window.__DATA__.contacts[id].sets) {
+        for (const r of set.residues) {
+            map[r.chain + '|' + r.resi] = r;
+        }
+    }
+    return map;
+}
+
+function isTargetAtom(atom) {
+    const t = TARGET[state.struct];
+    if (t.resn && atom.resn === t.resn) return true;
+    if (t.chain && atom.chain === t.chain) return true;
+    return false;
+}
+
+function onAtomClick(atom) {
+    const box = document.getElementById('info');
+
+    if (!atom) {
+        box.classList.add('hidden');
+        return;
+    }
+
+    const c = contactIndex[atom.chain + '|' + atom.resi];
+
+    let html = '<b>' + atom.resn + ' ' + atom.resi + '</b>';
+    html += '<span>' + atom.chain + ' 链</span>';
+
+    if (c) {
+        html += '<em>距目标 ' + c.minDist.toFixed(2) + ' Å</em>';
+        html += '<small>接触残基</small>';
+    } else if (isTargetAtom(atom)) {
+        html += '<em>高亮目标</em>';
+    } else {
+        html += '<small>非接触残基</small>';
+    }
+
+    box.innerHTML = html;
+    box.classList.remove('hidden');
+}
+
 // ---------- 把 JSON 里所有 set 的残基汇总成一个数组 ----------
 // 1EMA/1M17 只有 1 个 set；1BRS 有 2 个（A侧 + D侧），这里合并
 function contactList(id) {
@@ -96,6 +142,10 @@ function render() {
     viewer.zoomTo();
     viewer.render();
     syncButtons();
+
+    // 点击原子 → 显示信息卡（每次 render 后重新绑定，因为模型被重建了）
+    contactIndex = buildContactIndex(state.struct);
+    viewer.setClickable({}, true, onAtomClick);
 }
 
 // ---------- 同步按钮高亮 ----------
@@ -132,6 +182,14 @@ document.querySelectorAll('.toggle').forEach((b) => {
         state[key] = !state[key];
         render();
     });
+});
+
+// ---------- 导出当前视口为 PNG ----------
+document.getElementById('btn-export').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = viewer.pngURI();
+    a.download = 'protein-' + state.struct + '.png';
+    a.click();
 });
 
 // ---------- 启动 ----------

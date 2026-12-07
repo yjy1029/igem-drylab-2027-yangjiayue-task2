@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -31,7 +31,14 @@
             <button class="repr" data-repr="sphere">球状</button>
             <button class="repr" data-repr="line">线框</button>
         </div>
+        <div class="group">
+            <span class="label">导出</span>
+            <button class="repr" id="btn-export">保存 PNG</button>
+        </div>
     </div>
+
+    <!-- 点击残基后显示的信息卡 -->
+    <div id="info" class="hidden"></div>
     <!-- 库（构建时自动内联，不要动这一行） -->
     <script>/*__LIBS__*/</script>
 

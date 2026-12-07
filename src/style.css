@@ -1,48 +1,20 @@
-﻿/* ===== 全局样式 ===== */
+﻿/* ===== 全局 ===== */
 html,
 body {
-  margin: 0;
-  height: 100%;
-  background: #0b1118;
-  color: #e6edf3;
-  font: 14px/1.6 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+    margin: 0;
+    height: 100%;
+    background: #0b1118;
+    color: #e6edf3;
+    font: 14px/1.6 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
 }
 
-/* 3D 视图容器：占满整屏 */
+/* 3D 视图：占满整屏 */
 #viewer {
-  position: fixed;
-  inset: 0;
-}
-#panel {
     position: fixed;
-    top: 16px;
-    left: 16px;
-    display: flex;
-    gap: 8px;
-    z-index: 10; /* 盖在 3D 画布上面，否则点不到 */
+    inset: 0;
 }
 
-.tab {
-    padding: 8px 14px;
-    border: 1px solid #2a3a4e;
-    border-radius: 8px;
-    background: #131d28;
-    color: #9fb3c8;
-    font: inherit;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-    .tab:hover {
-        border-color: #3d5a75;
-        color: #e6edf3;
-    }
-
-    .tab.active {
-        background: #1b3a4a;
-        border-color: #4a8fa8;
-        color: #7fd3e8;
-    }
+/* 左上角控制面板 */
 #panel {
     position: fixed;
     top: 16px;
@@ -53,6 +25,7 @@ body {
     z-index: 10;
 }
 
+/* 每一组按钮的容器（那条半透明底框） */
 .group {
     display: flex;
     align-items: center;
@@ -63,6 +36,7 @@ body {
     padding: 6px 8px;
 }
 
+/* 组内的小标题（"结构" / "蛋白表示" / "高亮"） */
 .label {
     font-size: 11px;
     color: #6f8399;
@@ -70,8 +44,10 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* 三类按钮共用外观：结构 tab / 表示 repr / 开关 toggle */
 .tab,
-.repr {
+.repr,
+.toggle {
     padding: 5px 11px;
     border: 1px solid transparent;
     border-radius: 7px;
@@ -84,13 +60,15 @@ body {
 }
 
     .tab:hover,
-    .repr:hover {
+    .repr:hover,
+    .toggle:hover {
         background: #1a2733;
         color: #e6edf3;
     }
 
     .tab.active,
-    .repr.active {
+    .repr.active,
+    .toggle.active {
         background: #12333d;
         border-color: #3b7f96;
         color: #7fd3e8;
